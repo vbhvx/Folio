@@ -85,18 +85,20 @@ export const aboutContent = {
   },
   experience: [
     {
-      role: "Independent Software Developer",
-      period: "Apr 2025 — Present",
+      role: "Full-Stack Developer",
+      organization: "Stealth Startup · Full-time · Remote",
+      period: "Apr 2026 — Present",
       highlights: [
-        "Built 15 full-stack projects from scratch across Next.js, FastAPI, PostgreSQL, Drizzle, and Prisma.",
-        "Documented technical trade-offs, schemas, and bench-tests across public GitHub repositories.",
-        "Built AI features that suggest rather than decide: sandboxed code generation with bounded repair, and reviewed note and evidence summaries.",
+        "Developed full-stack features in Next.js and TypeScript for a real-time sports prediction-market platform.",
+        "Integrated third-party REST APIs for live scores and match analytics with Zod-validated contracts.",
+        "Implemented payment flows with Helio and MetaMask, ensuring smooth transaction handling.",
+        "Created interactive dashboards that transformed match data into actionable insights.",
       ],
     },
     {
       role: "Open Source Contributor",
       organization: "JavaScript / TypeScript",
-      period: "Jul 2025 — Jan 2026",
+      period: "Jul 2025 — Present",
       highlights: [
         "10+ merged pull requests across JavaScript/TypeScript open source repositories.",
         "Contributed bug fixes, type improvements, and test coverage while coordinating with maintainers (verified on github.com/vbhvx).",

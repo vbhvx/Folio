@@ -87,7 +87,7 @@ export const aboutContent = {
     {
       role: "Full-Stack Developer",
       organization: "Stealth Startup · Full-time · Remote",
-      period: "Apr 2026 — Present",
+      period: "Apr 2026 — Oct 2026",
       highlights: [
         "Developed full-stack features in Next.js and TypeScript for a real-time sports prediction-market platform.",
         "Integrated third-party REST APIs for live scores and match analytics with Zod-validated contracts.",

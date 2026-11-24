@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Github } from "lucide-react";
+import { FileText, Github } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
 import { PORTFOLIO } from "@/data/portfolio";
 
@@ -20,6 +20,7 @@ export default function Navbar() {
       </nav>
       <div className="ml-auto flex items-center gap-5 text-neutral-400">
         <a href={PORTFOLIO.socialLinks.github.href} aria-label="GitHub profile" target="_blank" rel="noreferrer"><Github className="size-4" /></a>
+        <a href={PORTFOLIO.socialLinks.resume.href} aria-label="Resume (PDF)" target="_blank" rel="noreferrer"><FileText className="size-4" /></a>
         <a href={PORTFOLIO.socialLinks.x.href} aria-label="X" target="_blank" rel="noreferrer" className="text-sm">X</a>
         <span className="h-4 w-px bg-neutral-800" />
         <ModeToggle />

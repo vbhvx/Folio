@@ -64,33 +64,7 @@ export default function Page() {
         ))}
       </div>
     </section>
-    <section id="how-i-work" className="reference-section">
-      <div className="section-title"><span>04</span><h2>{PORTFOLIO.approach.title}</h2><a className="ml-auto text-sm text-neutral-500 hover:text-foreground" href={PORTFOLIO.site.resumeUrl} target="_blank" rel="noreferrer">Resume ↗</a></div>
-      <p className="max-w-[900px] text-lg leading-8 text-neutral-400">{PORTFOLIO.approach.lead}</p>
-      <p className="mt-5 max-w-[900px] text-base leading-7 text-neutral-500">Mostly <strong>TypeScript</strong>, <strong>React</strong> and <strong>Next.js</strong>, with <strong>Python</strong> and <strong>FastAPI</strong> for services, <strong>PostgreSQL</strong> for data, and automated tests around the work I ship. In Fellow and Latch the tests run against a real Postgres, not mocks.</p>
-      <div className="project-list mt-8">
-        {PORTFOLIO.approach.phases.map(phase => (
-          <div className="experience-row" key={phase.name}>
-            <div>
-              <h3>{phase.name}</h3>
-              <p className="mt-1 text-xs leading-5 text-neutral-500">{phase.steps}</p>
-            </div>
-            <p className="text-sm leading-7 text-neutral-400">{phase.description}</p>
-          </div>
-        ))}
-      </div>
-      <div className="project-list mt-10">
-        {PORTFOLIO.approach.principles.map(principle => (
-          <div className="experience-row" key={principle.title}>
-            <h3>{principle.title}</h3>
-            <p className="text-sm leading-7 text-neutral-400">
-              {principle.text}
-              {"linkLabel" in principle && <> <a className="quiet-link" href={PORTFOLIO.socialLinks.hashnode.href} target="_blank" rel="noreferrer">{principle.linkLabel}</a></>}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <section id="how-i-work" className="reference-section"><div className="section-title"><span>04</span><h2>How I work</h2><a className="ml-auto text-sm text-neutral-500 hover:text-foreground" href={PORTFOLIO.site.resumeUrl} target="_blank" rel="noreferrer">Resume ↗</a></div><p className="max-w-[900px] text-lg leading-8 text-neutral-400">Mostly <strong>TypeScript</strong>, <strong>React</strong> and <strong>Next.js</strong>, with <strong>Python</strong> and <strong>FastAPI</strong> for services, <strong>PostgreSQL</strong> for data, and automated tests around the work I ship. Each case study records what I decided, what proves it (in Fellow and Latch the tests run against a real Postgres, not mocks), and the limits I know are still there.</p></section>
     <section id="github" className="reference-section"><div className="section-title"><span>05</span><h2>GitHub Activity</h2><a className="ml-auto text-sm text-neutral-500 hover:text-foreground" href={PORTFOLIO.socialLinks.github.href} target="_blank" rel="noreferrer">@vbhvx ↗</a></div><GitHubContributions /></section>
     <PortfolioFooter />
   </main>;

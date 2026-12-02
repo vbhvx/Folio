@@ -1,6 +1,5 @@
 import {
   aboutContent,
-  approachContent,
   contactContent,
   heroActions,
   heroContent,
@@ -31,7 +30,6 @@ export const PORTFOLIO = {
   heroActions,
   engineeringMetrics,
   about: aboutContent,
-  approach: approachContent,
   projectsContent,
   featuredProjects,
   flagshipProjects,

@@ -68,7 +68,6 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <p className="text-xs uppercase tracking-[.14em] text-neutral-500">In plain words</p>
         <p className="mt-2 text-[17px] leading-8 text-foreground">{record.plainWords}</p>
       </div>}
-      <p className="mt-6 max-w-2xl text-sm leading-6 text-neutral-500">The sections below follow my 15-step engineering sequence. <Link href="/#how-i-work" className="quiet-link">How I work</Link></p>
       <div className="mt-7 flex gap-7 text-sm">
         {source && <a className="quiet-link" href={source} target="_blank" rel="noreferrer">Source on GitHub ↗</a>}
         {demo && <a className="quiet-link" href={demo} target="_blank" rel="noreferrer">Live demo ↗</a>}

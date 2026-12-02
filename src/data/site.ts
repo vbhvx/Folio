@@ -118,62 +118,6 @@ export const aboutContent = {
     "Backend systems and AI agents built to work beyond the demo, for teams where correctness, security, and reliability matter. Open to software engineering internships now (Delhi or Remote) and full-time engineering roles from 2028.",
 } as const;
 
-export const approachContent = {
-  title: "How I work",
-  lead: "I follow a 15-step sequence so a hard problem is understood before it is built, and proven before it is trusted. It works the same way when I build alone and when I direct AI agents. Each case study below follows it, and ends with what I know is still unfinished.",
-  phases: [
-    {
-      name: "Before I build",
-      steps: "01–05 · Understand · Think · Identify · Decide · Articulate",
-      description:
-        "Understand the problem from first principles, map its parts, constraints, and failure modes, learn who it serves and why it matters, choose between alternatives on purpose, and write requirements precise enough to test.",
-    },
-    {
-      name: "Building with AI",
-      steps: "06–09 · Build · Provide context · Orchestrate · Engineer the harness",
-      description:
-        "Design and implement in small steps. Give AI agents the context and constraints they need, delegate pieces I can check, and build the harness around them: tests, sandboxes, rules, and controls.",
-    },
-    {
-      name: "Proving it",
-      steps: "10–11 · Verify · Secure",
-      description:
-        "Test against real databases and real failures, and secure the system against misuse, leakage, and unsafe behaviour before trusting it.",
-    },
-    {
-      name: "Keeping it",
-      steps: "12–14 · Own · Refine · Learn",
-      description:
-        "Take responsibility for deployment, health checks, logs, and recovery. Refine with judgement and taste, and turn failures and feedback into written lessons.",
-    },
-    {
-      name: "Together",
-      steps: "15 · Collaborate",
-      description:
-        "Work with people and AI systems so others can pick the work up: written specs, clear acceptance criteria, and reproducible evidence.",
-    },
-  ],
-  principles: [
-    {
-      title: "Explain it simply first",
-      text: "I describe a hard problem in plain language before showing the technical proof, so founders, leads, and teammates can follow the reasoning without losing precision. I write the hard parts up on my blog.",
-      linkLabel: "Read the blog ↗",
-    },
-    {
-      title: "Evidence over claims",
-      text: "Tests run against real databases rather than mocks, and each case study points to the code or test behind a claim. Concurrency tests are designed to fail when a safeguard is removed.",
-    },
-    {
-      title: "Honest about limits",
-      text: "Every case study lists what is still unfinished. Simulated data is labelled as simulated, and a prototype is never described as production-grade.",
-    },
-    {
-      title: "AI suggests, people decide",
-      text: "AI features sit behind approval flows, sandboxes, and clear labels, and a person stays accountable wherever money, employment, compliance, or private data is involved.",
-    },
-  ],
-} as const;
-
 export const projectsContent = {
   title: "Projects",
   description:

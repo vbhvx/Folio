@@ -31,6 +31,29 @@ export interface CaseStudy {
   tradeOffsAndV2: string;
 }
 
+export interface EngineeringDecision {
+  title: string;
+  decision: string;
+  evidence: string;
+}
+
+export interface ProjectSpec {
+  file: string;
+  lines: number;
+  guardrails: readonly string[];
+}
+
+export interface EngineeringRecord {
+  plainWords?: string;
+  problem: string;
+  decisions: readonly EngineeringDecision[];
+  spec?: ProjectSpec;
+  harness?: string;
+  verification: string;
+  operations?: string;
+  limits?: readonly string[];
+}
+
 export interface FeaturedProject {
   slug: string;
   name: string;
@@ -67,6 +90,7 @@ export interface OtherProject {
   longDescription?: string;
   architecture?: string;
   category: ProjectCategory;
+  demoUrl?: string;
   technologies: readonly string[];
   image?: string;
   links: readonly ProjectLink[];

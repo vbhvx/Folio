@@ -10,11 +10,11 @@ export const siteConfig = {
   email: "vaibhavsaini2409@gmail.com",
   avatarUrl: `${BASE_PATH}/profile/profile.png`,
   resumeUrl: `${BASE_PATH}/documents/resume.pdf`,
-  role: "Full-Stack Engineer · Backend & AI Agent Systems",
-  tagline: "Full-stack engineer · Backend & AI agent systems",
-  intro: "I build products for the web, from the interface to the systems behind it.",
+  role: "Full-Stack Engineer · Backend-First · AI Agent Systems",
+  tagline: "Full-stack engineer · Backend-first · AI agent systems",
+  intro: "I am a systems-minded full-stack engineer with a backend-first focus. I build products that stay correct under concurrency, failure, and misuse, prove it with real tests, and write down the trade-offs and the limits I still know about.",
   metaDescription:
-    "Vaibhav Saini — Full-stack engineer specializing in backend-heavy architectures and AI agent systems. Built with documented trade-offs, amortized O(1) algorithms, test suites, and public source.",
+    "Vaibhav Saini: backend-first full-stack engineer building multi-tenant products and AI agent systems that hold up under failure. Real tests, documented trade-offs, honest limits, explained simply.",
 } as const;
 
 export const socialLinks = {
@@ -34,6 +34,10 @@ export const socialLinks = {
     label: "X",
     href: "https://x.com/vaibhxdev",
   },
+  hashnode: {
+    label: "Blog",
+    href: "https://hashnode.com/@VaibhavBuilds",
+  },
   cal: {
     label: "Book 20-min Call",
     href: "https://cal.com/vaibhavdev/intro",
@@ -46,7 +50,7 @@ export const socialLinks = {
 
 export const navigation: readonly NavigationItem[] = [
   { label: "Work", href: "/#projects" },
-  { label: "About", href: "/#about" },
-  { label: "Craft", href: "/#skills" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Approach", href: "/#how-i-work" },
   { label: "GitHub", href: "/#github" },
 ] as const;

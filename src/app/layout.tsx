@@ -91,16 +91,18 @@ export default function RootLayout({
       PORTFOLIO.socialLinks.github.href,
       PORTFOLIO.socialLinks.linkedin.href,
       PORTFOLIO.socialLinks.x.href,
+      PORTFOLIO.socialLinks.hashnode.href,
     ],
     knowsAbout: [
       "Backend Architecture",
       "AI Agent Systems",
+      "Multi-Tenant Systems",
+      "Concurrency Control",
       "PostgreSQL",
       "TypeScript",
       "Python",
       "Next.js",
       "FastAPI",
-      "Distributed Systems",
     ],
   };
 

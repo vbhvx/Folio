@@ -4,6 +4,7 @@ import type {
   NavigationItem,
   ProofDetail,
 } from "@/types";
+import { allProjects } from "@/data/projects";
 import {
   BASE_PATH,
   siteConfig,
@@ -26,19 +27,19 @@ export const engineeringMetrics: readonly EngineeringMetric[] = [
   {
     label: "AUTOMATED TESTS",
     value: "500+ Tests",
-    description: "Vitest, Playwright, and pytest suites across 15 projects, including tenant-isolation and concurrency tests",
+    description: `Vitest, Playwright, and pytest suites across ${allProjects.length} projects`,
     highlightClass: "text-foreground",
   },
   {
-    label: "PROJECTS SHIPPED",
-    value: "15 Projects",
-    description: "Full-stack, backend, AI agent, fintech, and data systems built from scratch, each with documented trade-offs",
+    label: "PROJECTS BUILT",
+    value: `${allProjects.length} Projects`,
+    description: "Full-stack, backend, AI agent, fintech, and data systems built from scratch with public source and documented trade-offs",
     highlightClass: "text-neutral-300",
   },
   {
-    label: "OPEN SOURCE IMPACT",
-    value: "10+ Merged PRs",
-    description: "Contributions across JavaScript/TypeScript open-source repositories and maintainer teams",
+    label: "BOUNDARIES TESTED",
+    value: "Tenant Isolation",
+    description: "Dedicated suites in Fellow and Latch that attempt cross-tenant reads, ID tampering, and stale concurrent writes (409 Conflict)",
     highlightClass: "text-foreground",
   },
 ] as const;
@@ -68,8 +69,8 @@ export const heroActions: readonly ActionLink[] = [
 ] as const;
 
 export const aboutContent = {
-  title: "About & Engineering Philosophy",
-  bio: "I am a Computer Science student and software engineer based in Delhi, India. I specialize in building backend architectures, distributed data models, and resilient AI agent workflows. My focus is on writing software where every architecture decision is intentional, tested, and honestly documented.",
+  title: "About",
+  bio: "I am a Computer Science student and software engineer based in Delhi, India. I build backend-heavy systems: multi-tenant data models, concurrency control, and AI agent workflows designed to fail safely. I treat trust as something to engineer: money calculated exactly, one organization's data kept apart from another's, AI suggestions reviewed by a person, and every claim backed by a test. I work through a 15-step sequence, from understanding a problem from first principles to owning it in production, and I explain the hard parts in plain language so others can follow, trust, and extend the work.",
   education: {
     institution: "G.B. Pant DSEU Campus-I",
     degree: "B.Tech in Computer Science and Engineering",
@@ -83,16 +84,24 @@ export const aboutContent = {
       "Object-Oriented Programming",
     ],
   },
+  certifications: [
+    {
+      title: "Vertex AI: Prompt Design",
+      issuer: "Google Cloud Skills Boost",
+      period: "Jul 2025",
+      note: "Learning credential covering structured prompting and evaluation basics.",
+    },
+  ],
   experience: [
     {
       role: "Full-Stack Developer",
       organization: "Stealth Startup · Full-time · Remote",
       period: "Apr 2026 — Oct 2026",
       highlights: [
-        "Developed full-stack features in Next.js and TypeScript for a real-time sports prediction-market platform.",
-        "Integrated third-party REST APIs for live scores and match analytics with Zod-validated contracts.",
-        "Implemented payment flows with Helio and MetaMask, ensuring smooth transaction handling.",
-        "Created interactive dashboards that transformed match data into actionable insights.",
+        "Full-Stack Web Application Development: built real-time full-stack features in Next.js and TypeScript.",
+        "Integrated third-party live-score and match-analytics REST APIs behind Zod-validated contracts.",
+        "Implemented payment flows with Helio and MetaMask.",
+        "Built dashboards presenting live match data.",
       ],
     },
     {
@@ -101,12 +110,68 @@ export const aboutContent = {
       period: "Jul 2025 — Present",
       highlights: [
         "10+ merged pull requests across JavaScript/TypeScript open source repositories.",
-        "Contributed bug fixes, type improvements, and test coverage while coordinating with maintainers (verified on github.com/vbhvx).",
+        "Contributed bug fixes, type improvements, and test coverage while coordinating with maintainers.",
       ],
     },
   ],
   whatNext:
-    "Backend systems and AI agents built to work beyond the demo. Open to software engineering internships now (Delhi or Remote) and full-time engineering roles from 2028.",
+    "Backend systems and AI agents built to work beyond the demo, for teams where correctness, security, and reliability matter. Open to software engineering internships now (Delhi or Remote) and full-time engineering roles from 2028.",
+} as const;
+
+export const approachContent = {
+  title: "How I work",
+  lead: "I follow a 15-step sequence so a hard problem is understood before it is built, and proven before it is trusted. It works the same way when I build alone and when I direct AI agents. Each case study below follows it, and ends with what I know is still unfinished.",
+  phases: [
+    {
+      name: "Before I build",
+      steps: "01–05 · Understand · Think · Identify · Decide · Articulate",
+      description:
+        "Understand the problem from first principles, map its parts, constraints, and failure modes, learn who it serves and why it matters, choose between alternatives on purpose, and write requirements precise enough to test.",
+    },
+    {
+      name: "Building with AI",
+      steps: "06–09 · Build · Provide context · Orchestrate · Engineer the harness",
+      description:
+        "Design and implement in small steps. Give AI agents the context and constraints they need, delegate pieces I can check, and build the harness around them: tests, sandboxes, rules, and controls.",
+    },
+    {
+      name: "Proving it",
+      steps: "10–11 · Verify · Secure",
+      description:
+        "Test against real databases and real failures, and secure the system against misuse, leakage, and unsafe behaviour before trusting it.",
+    },
+    {
+      name: "Keeping it",
+      steps: "12–14 · Own · Refine · Learn",
+      description:
+        "Take responsibility for deployment, health checks, logs, and recovery. Refine with judgement and taste, and turn failures and feedback into written lessons.",
+    },
+    {
+      name: "Together",
+      steps: "15 · Collaborate",
+      description:
+        "Work with people and AI systems so others can pick the work up: written specs, clear acceptance criteria, and reproducible evidence.",
+    },
+  ],
+  principles: [
+    {
+      title: "Explain it simply first",
+      text: "I describe a hard problem in plain language before showing the technical proof, so founders, leads, and teammates can follow the reasoning without losing precision. I write the hard parts up on my blog.",
+      linkLabel: "Read the blog ↗",
+    },
+    {
+      title: "Evidence over claims",
+      text: "Tests run against real databases rather than mocks, and each case study points to the code or test behind a claim. Concurrency tests are designed to fail when a safeguard is removed.",
+    },
+    {
+      title: "Honest about limits",
+      text: "Every case study lists what is still unfinished. Simulated data is labelled as simulated, and a prototype is never described as production-grade.",
+    },
+    {
+      title: "AI suggests, people decide",
+      text: "AI features sit behind approval flows, sandboxes, and clear labels, and a person stays accountable wherever money, employment, compliance, or private data is involved.",
+    },
+  ],
 } as const;
 
 export const projectsContent = {
@@ -147,10 +212,10 @@ export const opportunityContent = {
 } as const;
 
 export const contactContent = {
-  title: "Let's Build Something Serious",
+  title: "Get in Touch",
   headline: "Hiring for backend, full-stack, or AI agent systems?",
   description:
-    "I reply within 24 hours. Open to software engineering internships and junior engineering roles. Located in Delhi, India — available for local or remote teams worldwide.",
+    "Open to software engineering internships now and full-time roles from 2028. Located in Delhi, India — available for local or remote teams worldwide.",
   availability: "Internships now (Remote/Delhi) · Full-time from 2028",
   actions: [
     {

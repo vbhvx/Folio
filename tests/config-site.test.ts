@@ -21,7 +21,7 @@ test("navigation contains standard sections", () => {
   assert.ok(navigation.length >= 4);
   const labels = navigation.map((item) => item.label);
   assert.ok(labels.includes("Work"));
-  assert.ok(labels.includes("About"));
-  assert.ok(labels.includes("Craft"));
+  assert.ok(labels.includes("Experience"));
+  assert.ok(labels.includes("Approach"));
   assert.ok(labels.includes("GitHub"));
 });

@@ -9,7 +9,7 @@ export function PortfolioFooter() {
     <footer id="contact" className="contact-section">
       <span className="text-xs text-neutral-500">Contact</span>
       <h2 className="mt-3 text-4xl font-semibold tracking-[-.055em] sm:text-5xl">Let’s work together.</h2>
-      <p className="mt-4 text-neutral-400">Open to internships and collaborations. Based in Delhi, India (IST).</p>
+      <p className="mt-4 text-neutral-400">Open to software engineering internships (Delhi or remote) and full-time roles from 2028. Based in Delhi, India (IST).</p>
       <div className="mt-8 flex flex-wrap gap-7 text-sm">
         <a className="quiet-link" href={`mailto:${PORTFOLIO.site.email}`}>Email me ↗</a>
         <a className="quiet-link" href={PORTFOLIO.socialLinks.cal.href} target="_blank" rel="noreferrer">Book a call ↗</a>
@@ -18,6 +18,7 @@ export function PortfolioFooter() {
         <a href={PORTFOLIO.socialLinks.github.href} target="_blank" rel="noreferrer">GitHub</a>
         <a href={PORTFOLIO.socialLinks.linkedin.href} target="_blank" rel="noreferrer">LinkedIn</a>
         <a href={PORTFOLIO.socialLinks.x.href} target="_blank" rel="noreferrer">X</a>
+        <a href={PORTFOLIO.socialLinks.hashnode.href} target="_blank" rel="noreferrer">Blog</a>
         <a href={PORTFOLIO.site.resumeUrl} target="_blank" rel="noreferrer">Resume</a>
         <a href="#main" className="ml-auto">Back to top ↑</a>
       </div>

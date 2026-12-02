@@ -9,7 +9,7 @@ Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, and 
 ## Structure
 
 - `src/app` — routes, layout, and global styling.
-- `src/components` — page, layout, GitHub, animation, icon, and UI components.
+- `src/components` — `ui`, `layout`, `icons`, `projects`, `github`, and `home` components.
 - `src/config` and `src/data` — portfolio copy, links, experience, skills, and project metadata.
 - `src/services` — contribution-graph fetch and parsing logic.
 - `public` — profile imagery, social images, résumé, and other static assets.

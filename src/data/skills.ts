@@ -8,7 +8,6 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: "JavaScript", usedIn: ["Shipshape", "Fellow", "Memora", "VibePerfume"] },
       { name: "Python", usedIn: ["OverLook", "Windward"] },
       { name: "SQL", usedIn: ["Latch", "Fellow", "Stockroom", "Teamly"] },
-      { name: "HTML & CSS", usedIn: ["Shipshape", "Fellow", "Memora"] },
     ],
   },
   {
@@ -73,7 +72,6 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: "Git & GitHub Actions CI/CD", usedIn: ["Shipshape", "Fellow", "Latch"] },
       { name: "Vercel", usedIn: ["Shipshape", "Fellow", "Memora"] },
       { name: "OpenAPI / Swagger", usedIn: ["Latch", "Teamly"] },
-      { name: "Pino Logging", usedIn: ["Latch"] },
     ],
   },
   {

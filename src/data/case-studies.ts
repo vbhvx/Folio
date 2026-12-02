@@ -3,6 +3,8 @@ import type { EngineeringRecord } from "@/types";
 // Sourced from each repository's README and docs. Keep claims traceable to the repo.
 export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
   shipshape: {
+    plainWords:
+      "An AI can write a whole app, but a lot of what it writes does not run. Shipshape builds and starts every generated app inside a locked-down box, gives itself three tries to fix any error, and keeps the last working version if it cannot.",
     problem:
       "Generated code is only useful if it actually runs. Shipshape treats execution as the source of truth: a project counts as working only after it passes validation, compilation, and startup in an isolated sandbox, and a failed build must never leave the project in a broken state.",
     decisions: [
@@ -42,6 +44,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     ],
   },
   fellow: {
+    plainWords:
+      "When several people use the same board, their changes can collide or get lost. Fellow makes an out-of-date save fail loudly instead of overwriting, keeps cards in a stable order, and makes sure every live update still arrives even if a server crashes.",
     problem:
       "A multi-tenant task board has to stay correct when several people edit at once, when live updates must reach every app instance without losing events, and when tenant boundaries have to hold for realtime delivery as well as for reads.",
     decisions: [
@@ -78,9 +82,12 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
       "Stateless JWT sessions cannot be revoked before they expire (7 days). A token_version check or short-lived access tokens would fix it.",
       "Fixed-window rate limits allow a burst of up to twice the limit at window edges.",
       "End-to-end browser tests for the drag-and-drop flow are not written yet.",
+      "Replay orders events by an insert-time sequence number, so an event that commits after a higher-numbered one can be missed by a client that reconnects in that window. Replaying from a small margin and de-duplicating by event id would close it.",
     ],
   },
   latch: {
+    plainWords:
+      "A backend with nothing hidden behind a framework: every database question is written by hand, and a request has to pass several independent checks, so one mistake does not expose anyone's data.",
     problem:
       "Show how a backend looks when SQL is not hidden behind an ORM, with authentication, authorization, and tenant isolation enforced in layers so that no single check is the only thing standing between a request and the data.",
     decisions: [
@@ -93,8 +100,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
       {
         title: "Row-level security as a backstop, not the primary check",
         decision:
-          "Policies apply to the runtime role. A superuser connection would silently bypass RLS, so the compose stack runs the API as a NOBYPASSRLS role while migrations use a separate admin role.",
-        evidence: "FORCE ROW LEVEL SECURITY; split admin and app database roles",
+          "Policies apply to the runtime role, and every read and write carries the user's identity in a transaction-scoped setting. A superuser or BYPASSRLS connection would silently skip RLS, so the compose stack and the live demo run the API as a NOBYPASSRLS role while migrations use a separate admin role.",
+        evidence: "FORCE ROW LEVEL SECURITY; readAs() and the write paths in src/services/task.service.ts; split admin and app database roles; tests/security/row-level-security.test.ts",
       },
       {
         title: "Opaque sessions over JWTs",
@@ -125,9 +132,13 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
       "Rate limiting is in-memory per instance; scaling out needs a shared store such as Redis.",
       "No email verification, password reset, or MFA yet.",
       "Cookies are SameSite=Lax; CSRF tokens are needed before serving a cross-site browser client.",
+      "The test suite connects as a superuser, so most tests do not exercise RLS. A CI job that runs the suite as the restricted role is planned; a few tests need context-aware helpers first.",
+      "The policies honour a session setting that the migration runner uses to bypass them. It is not yet restricted to the admin role, so a compromised runtime role could set it.",
     ],
   },
   overlook: {
+    plainWords:
+      "Many public data sources (planes, ships, earthquakes) fail, slow down, or disagree. OverLook puts them on one map without letting one broken source take everything down, and it labels any data that is simulated.",
     problem:
       "Public signals such as aircraft, ships, satellites, earthquakes, weather, and cameras arrive from providers that fail, rate-limit, and differ in trust. OverLook has to put them on one map without letting one provider take the workspace down or presenting simulated data as real.",
     decisions: [
@@ -175,6 +186,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     ],
   },
   memora: {
+    plainWords:
+      "A notes app should never lose, leak, or silently rewrite your notes. Memora rejects out-of-date saves, shares notes through links nobody can guess, and treats AI as a suggestion you approve.",
     problem:
       "Notes are only useful if they cannot be silently lost, leaked, or rewritten. Memora has to keep editing safe under concurrent saves, keep guest sharing from exposing anything beyond one note, and keep AI assistance optional and reviewable so a provider outage or a wrong suggestion never damages a note.",
     decisions: [
@@ -216,6 +229,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
       "Unit, integration, security, and Playwright end-to-end suites. The security suite states each requirement as a test: one user cannot read or modify another's notes, a guest link reveals nothing about the owner's other data, a view-only link cannot comment or edit, and folder and tag IDs cannot bypass ownership checks.",
   },
   trim: {
+    plainWords:
+      "Computers get small decimals slightly wrong, which is not acceptable for money. Trim calculates spend exactly, uses plain written rules before any AI, and counts a saving only when there is proof.",
     problem:
       "A spend tool is only trustworthy if its numbers are exact and its savings are real. Trim has to avoid floating-point drift in money, tell apart seats that are unused from seats whose activity is unknown, and never report a projected saving as realized.",
     decisions: [
@@ -263,6 +278,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
       "Vitest suites sit beside the code for financial math, ingestion, reconciliation, recommendations, RBAC, and organization isolation, and run against a separate test database.",
   },
   stockroom: {
+    plainWords:
+      "If two customers buy the last item at the same moment, one of them must be told no. Stockroom records every stock change as a ledger entry and locks the stock while reserving it, so it cannot oversell.",
     problem:
       "Inventory spreadsheets drift because stock can be overwritten and two orders can claim the same last unit. Stockroom has to make every stock change traceable and make overselling impossible even when orders arrive at the same moment.",
     decisions: [
@@ -307,6 +324,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     ],
   },
   windward: {
+    plainWords:
+      "A forecast should be judged by what was known when the decision was made, not by information that arrived later. Windward replays the forecast available at the deadline and measures how far off it was.",
     problem:
       "A supplier deciding at the day-ahead deadline can only use the wind forecast that existed at that moment. Judging forecasts with later data flatters them, so Windward has to replay what was actually available at the cutoff and measure it against real outturn.",
     decisions: [
@@ -334,9 +353,12 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     limits: [
       "The frontend is checked only by build and lint; it has no automated tests.",
       "There is no committed environment template, so API addresses must be set from the Compose configuration.",
+      "Evaluation is confined to January 2026, so the daylight-saving paths are not reachable and have no automated test yet. The missing-actual listing also compares the UTC date, which would skip the first hour of a summer delivery day if the scope were widened.",
     ],
   },
   sortwise: {
+    plainWords:
+      "In a regulated quality process, every step has to be provable. Sortwise keeps the original complaint unchanged, applies written risk rules, and will not close a case until the fix is verified.",
     problem:
       "In a regulated quality process, a complaint record has to be provable: the original text must not change, risk must be assessed consistently, and a case must not be closed until the corrective action behind it is verified. Sortwise models that workflow end to end as a portfolio project.",
     decisions: [
@@ -387,6 +409,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     ],
   },
   penny: {
+    plainWords:
+      "Bank statements are messy, and importing the same one twice can double-count money. Penny recognises repeated uploads and keeps every amount exact.",
     problem:
       "Personal finance data arrives as messy CSV statements from different banks, and re-importing the same file or adding accounts can double-count money. Penny has to make imports safe to repeat and keep every figure exact.",
     decisions: [
@@ -426,8 +450,13 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     },
     verification:
       "Unit tests for parsing, hashing, money, and forecasting, plus an end-to-end ingestion test that imports a statement, rejects the repeated upload, and checks the analytics.",
+    limits: [
+      "The transaction API still accepts an amount as a JSON number before converting it to a decimal; accepting a decimal string would be stricter.",
+    ],
   },
   bloom: {
+    plainWords:
+      "An investing app deals with money and regulated advice. Bloom does the goal maths exactly, labels every simulated number, and keeps the regulated features switched off until they are cleared.",
     problem:
       "A goal-based investing app handles money math and regulated behavior. Bloom has to compute the monthly SIP a goal needs with exact arithmetic, label every simulated figure, and keep features that India's rules restrict switched off until they are cleared.",
     decisions: [
@@ -472,6 +501,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
     ],
   },
   teamly: {
+    plainWords:
+      "In a team tool the real risk is who is allowed to do what. Teamly writes the permission rules down and tests all of them, not just a few.",
     problem:
       "In a team task tool, most of the real risk is authorization: who may change a role, edit a task, or learn that another workspace exists. Teamly makes those rules explicit and tests the whole matrix instead of spot-checking.",
     decisions: [
@@ -513,6 +544,8 @@ export const caseStudies: Readonly<Record<string, EngineeringRecord>> = {
       "Unit tests for authorization, validation, and errors; a security matrix suite; integration tests for authentication, workspaces, and the task workflow; and an end-to-end user journey. Authorization is documented in docs/authorization-matrix.md.",
   },
   stride: {
+    plainWords:
+      "Performance reviews affect people's careers. Stride ties feedback to evidence, uses AI only to summarise it, and leaves every judgement to a human.",
     problem:
       "Performance tools often reduce people to a score or treat missing data as failure. Stride keeps coaching tied to evidence, uses AI only to summarize it, and keeps humans in charge of every judgment.",
     decisions: [

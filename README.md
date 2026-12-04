@@ -4,15 +4,15 @@ The personal portfolio for [vaibhavdev.online](https://vaibhavdev.online/). It i
 
 ## Stack
 
-Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, and Vercel Analytics. The site is configured for static export; its public assets and generated site output live in `public/` and `out/` respectively.
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, and Vercel Analytics. The site is configured for static export; its public assets and generated site output live in `public/` and `out/` respectively.
 
 ## Structure
 
 - `src/app` — routes, layout, and global styling.
-- `src/components` — `ui`, `layout`, `icons`, `projects`, `github`, and `home` components.
-- `src/config` and `src/data` — portfolio copy, links, experience, skills, and project metadata.
+- `src/components` — `ui`, `layout`, `projects`, `github`, and `home` components.
+- `src/config` and `src/data` — portfolio copy, links, experience, project metadata, and case studies.
 - `src/services` — contribution-graph fetch and parsing logic.
-- `public` — profile imagery, social images, résumé, and other static assets.
+- `public` — profile imagery, social/favicon assets, and résumé.
 - `tests` — Node native test-runner coverage.
 
 Project ordering and visibility are intentionally data-driven in `src/data/projects.ts`; update that file rather than hard-coding project content into a page.

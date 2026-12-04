@@ -1,6 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
 import { Navbar, ThemeProvider } from "@/components/layout";
-import { TooltipProvider } from "@/components/ui";
 import { PORTFOLIO } from "@/data/portfolio";
 import type { Metadata } from "next";
 import { Outfit, JetBrains_Mono } from "next/font/google";
@@ -114,13 +113,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         <ThemeProvider attribute="class" defaultTheme="dark">
-          <TooltipProvider delayDuration={0}>
-            <a href="#main" className="skip-link">Skip to content</a>
-            <div className="relative min-h-screen overflow-x-hidden selection:bg-neutral-600/30">
-              <Navbar />
-              {children}
-            </div>
-          </TooltipProvider>
+          <a href="#main" className="skip-link">Skip to content</a>
+          <div className="relative min-h-screen overflow-x-hidden selection:bg-neutral-600/30">
+            <Navbar />
+            {children}
+          </div>
         </ThemeProvider>
         <Analytics />
       </body>

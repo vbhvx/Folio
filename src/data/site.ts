@@ -27,7 +27,7 @@ export const engineeringMetrics: readonly EngineeringMetric[] = [
   {
     label: "AUTOMATED TESTS",
     value: "500+ Tests",
-    description: `Vitest and pytest suites across ${allProjects.length} projects, plus Playwright end-to-end tests in Memora`,
+    description: `Vitest and pytest suites across ${allProjects.length} projects, plus Playwright browser checks in Memora and Shipshape`,
     highlightClass: "text-foreground",
   },
   {
@@ -151,7 +151,7 @@ export const opportunityContent = {
     "Backend architecture — multi-tenancy, RBAC, audit trails, and concurrency control",
     "AI agent pipelines — bounded repair loops, sandboxed execution, Server-Sent Events",
     "Data systems with PostgreSQL, PostGIS, Drizzle, Prisma, and parameterized raw SQL",
-    "Testing — Vitest and pytest, Playwright end-to-end in Memora, with dedicated security and concurrency suites",
+    "Testing — Vitest and pytest, Playwright browser checks in Memora and Shipshape, with dedicated security and concurrency suites",
   ],
 } as const;
 

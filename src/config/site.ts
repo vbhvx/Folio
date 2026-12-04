@@ -36,7 +36,7 @@ export const socialLinks = {
   },
   hashnode: {
     label: "Blog",
-    href: "https://hashnode.com/@VaibhavBuilds",
+    href: "https://vaibhavbuilds.hashnode.dev/",
   },
   cal: {
     label: "Book 20-min Call",
